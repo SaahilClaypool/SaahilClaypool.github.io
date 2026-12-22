@@ -6,21 +6,30 @@
 <title>The Messenger</title>
 <link rel="icon" href="data:,">
 <!-- publish.mjs fills in the build folder, so a page never mixes files from two versions. -->
-<base href="3cffe4bee1/">
+<base href="193dac7873/">
 <style>
   html, body, #canvas { margin: 0; padding: 0; border: 0; }
   body { background: #0a080f; color: #e8dcc0; overflow: hidden; touch-action: none; font-family: Georgia, serif; }
   #canvas { display: block; outline: none; }
-  /* The game draws its own reticle. Esc shows the cursor again. */
-  body.playing #canvas { cursor: none !important; }
+  #menu { position: absolute; inset: 0; background: #0a080fb0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; text-align: center; cursor: pointer; }
+  #menu[hidden] { display: none; }
+  #menu h1 { font-weight: normal; letter-spacing: .12em; margin: 0; }
+  #menu button { font: inherit; font-size: 1.1rem; color: inherit; background: none; border: 1px solid #ffcc59; padding: .6rem 1.6rem; min-width: 14rem; cursor: pointer; }
+  #menu button:hover, #menu button:focus-visible { background: #ffcc5933; }
   #status { position: absolute; inset: 0; background: #0a080f; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; text-align: center; }
   #status h1 { font-weight: normal; letter-spacing: .12em; margin: 0; }
   #status progress { width: min(60%, 320px); accent-color: #ffcc59; }
   #message { max-width: 34rem; margin: 0 2rem; line-height: 1.5; white-space: pre-line; }
 </style>
 </head>
-<body class="playing">
+<body>
 <canvas id="canvas"></canvas>
+<div id="menu" hidden>
+  <h1 id="title">The Messenger</h1>
+  <button id="play">Click to play</button>
+  <button id="fullscreen">Play in full screen</button>
+  <div id="note" role="status">Esc pauses and frees the mouse</div>
+</div>
 <div id="status">
   <h1>The Messenger</h1>
   <progress id="progress" max="1" value="0"></progress>
@@ -37,8 +46,42 @@ function fail(text) {
   message.textContent = text;
 }
 
-addEventListener('keydown', (e) => { if (e.code === 'Escape') document.body.classList.remove('playing'); }, true);
-addEventListener('mousedown', () => document.body.classList.add('playing'), true);
+// The game runs only while the page holds the mouse (see Hud.cs). The menu shows whenever it does not.
+const canvas = document.getElementById('canvas');
+const menu = document.getElementById('menu');
+const note = document.getElementById('note');
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+let locking = false;
+
+async function lockMouse() {
+  if (locking) return;
+  locking = true;
+  canvas.focus();
+  // Browsers refuse for about a second after Esc, so keep asking for a bit. Some never answer at all.
+  const giveUp = performance.now() + 2500;
+  while (document.pointerLockElement !== canvas && performance.now() < giveUp) {
+    const asked = Promise.resolve(canvas.requestPointerLock()).catch(console.debug);
+    await Promise.race([asked, wait(500)]);
+    await wait(150);
+  }
+  if (document.pointerLockElement !== canvas)
+    note.textContent = 'The browser did not hand over the mouse. Please click again.';
+  locking = false;
+}
+
+document.addEventListener('pointerlockchange', () => {
+  const locked = document.pointerLockElement === canvas;
+  menu.hidden = locked;
+  if (locked) return;
+  document.getElementById('title').textContent = 'Paused';
+  document.getElementById('play').textContent = 'Click to continue';
+  document.getElementById('fullscreen').hidden = !!document.fullscreenElement || !document.fullscreenEnabled;
+  note.textContent = 'Esc pauses and frees the mouse';
+});
+menu.addEventListener('click', (e) => {
+  lockMouse(); // first, as going full screen uses up the click
+  if (e.target.id === 'fullscreen') document.documentElement.requestFullscreen().catch(console.warn);
+});
 
 // Large files are stored as compressed chunks named by their content (see publish.mjs), and kept in the
 // browser. A new version only downloads the chunks that changed.
@@ -99,6 +142,7 @@ async function start() {
     if (e.detail < 5) return;
     removeEventListener('2dog:frame', shown);
     status.remove();
+    menu.hidden = document.pointerLockElement === canvas;
     console.log('first frame after ' + Math.round(performance.now()) + ' ms');
     forgetOldChunks().catch(() => {});
   });
