@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Messenger</title>
+<link rel="icon" href="data:,">
+<!-- publish.mjs fills in the build folder, so a page never mixes files from two versions. -->
+<base href="3cffe4bee1/">
+<style>
+  html, body, #canvas { margin: 0; padding: 0; border: 0; }
+  body { background: #0a080f; color: #e8dcc0; overflow: hidden; touch-action: none; font-family: Georgia, serif; }
+  #canvas { display: block; outline: none; }
+  /* The game draws its own reticle. Esc shows the cursor again. */
+  body.playing #canvas { cursor: none !important; }
+  #status { position: absolute; inset: 0; background: #0a080f; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; text-align: center; }
+  #status h1 { font-weight: normal; letter-spacing: .12em; margin: 0; }
+  #status progress { width: min(60%, 320px); accent-color: #ffcc59; }
+  #message { max-width: 34rem; margin: 0 2rem; line-height: 1.5; white-space: pre-line; }
+</style>
+</head>
+<body class="playing">
+<canvas id="canvas"></canvas>
+<div id="status">
+  <h1>The Messenger</h1>
+  <progress id="progress" max="1" value="0"></progress>
+  <div id="message" role="status">Loading</div>
+</div>
+<script src="godot.js"></script>
+<script type="module">
+const status = document.getElementById('status');
+const progress = document.getElementById('progress');
+const message = document.getElementById('message');
+
+function fail(text) {
+  progress.remove();
+  message.textContent = text;
+}
+
+addEventListener('keydown', (e) => { if (e.code === 'Escape') document.body.classList.remove('playing'); }, true);
+addEventListener('mousedown', () => document.body.classList.add('playing'), true);
+
+// Large files are stored as compressed chunks named by their content (see publish.mjs), and kept in the
+// browser. A new version only downloads the chunks that changed.
+async function serveFromChunks() {
+  const files = await (await fetch('files.json')).json();
+  const cache = await caches.open('the-messenger').catch(() => null);
+  const realFetch = window.fetch.bind(window);
+  const total = Object.values(files).flatMap((f) => f.chunks).reduce((sum, c) => sum + c.size, 0);
+  let loaded = 0;
+
+  async function chunk({ name, size }) {
+    const url = new URL('../chunks/' + name, document.baseURI).href;
+    let response = await cache?.match(url);
+    if (!response) {
+      response = await realFetch(url);
+      if (!response.ok) throw new Error('Could not download part of the game. Please reload the page.');
+      await cache?.put(url, response.clone()).catch(() => {});
+    }
+    const bytes = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    loaded += size;
+    progress.value = loaded / total;
+    message.textContent = loaded < total
+      ? 'Loading ' + Math.round(loaded / 1e6) + ' of ' + Math.round(total / 1e6) + ' MB'
+      : 'Starting';
+    return new Uint8Array(bytes);
+  }
+
+  window.fetch = (input, init) => {
+    const url = new URL(input.url ?? input, document.baseURI).href;
+    const entry = url.startsWith(document.baseURI) && files[url.slice(document.baseURI.length)];
+    if (!entry) return realFetch(input, init);
+    const parts = entry.chunks.map(chunk);
+    parts.forEach((p) => p.catch(() => {}));
+    let next = 0;
+    const body = new ReadableStream({
+      async pull(controller) {
+        if (next === parts.length) return controller.close();
+        controller.enqueue(await parts[next]);
+        parts[next++] = null;
+      },
+    });
+    return Promise.resolve(new Response(body, { headers: { 'Content-Type': entry.type, 'Content-Length': entry.size } }));
+  };
+
+  return async function forgetOldChunks() {
+    const current = new Set(Object.values(files).flatMap((f) => f.chunks.map((c) => c.name)));
+    for (const request of await cache?.keys() ?? [])
+      if (!current.has(request.url.split('/').pop())) await cache.delete(request);
+  };
+}
+
+async function start() {
+  if (!await navigator.gpu?.requestAdapter().catch(() => null))
+    return fail('This game needs WebGPU, which this browser or device does not offer.\nTry an up-to-date desktop Chrome or Edge.');
+
+  const forgetOldChunks = await serveFromChunks();
+  addEventListener('2dog:frame', function shown(e) {
+    if (e.detail < 5) return;
+    removeEventListener('2dog:frame', shown);
+    status.remove();
+    console.log('first frame after ' + Math.round(performance.now()) + ' ms');
+    forgetOldChunks().catch(() => {});
+  });
+  await new Engine({
+    args: [], canvasResizePolicy: 2, executable: 'godot', focusCanvas: true, gdextensionLibs: [],
+    ensureCrossOriginIsolationHeaders: false, experimentalVK: false,
+  }).startGame({});
+}
+
+start().catch((e) => { console.error(e); fail(e?.message ?? String(e)); });
+</script>
+</body>
+</html>
