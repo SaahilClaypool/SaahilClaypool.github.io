@@ -30,17 +30,17 @@ Module['ready'] = new Promise((resolve, reject) => {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\saahi\AppData\Local\Temp\claude\s\773881888125\scratchpad\web-check\dotnet\packs\Microsoft.NETCore.App.Runtime.Mono.browser-wasm\10.0.16\runtimes\browser-wasm\native\src\es6\dotnet.es6.pre.js
+// include: C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Runtime.Mono.browser-wasm\10.0.16\runtimes\browser-wasm\native\src\es6\dotnet.es6.pre.js
 if (_nativeModuleLoaded) throw new Error("Native module already loaded");
 _nativeModuleLoaded = true;
 createDotnetRuntime = Module = moduleArg(Module);
-// end include: C:\Users\saahi\AppData\Local\Temp\claude\s\773881888125\scratchpad\web-check\dotnet\packs\Microsoft.NETCore.App.Runtime.Mono.browser-wasm\10.0.16\runtimes\browser-wasm\native\src\es6\dotnet.es6.pre.js
-// include: C:\Users\saahi\AppData\Local\Temp\claude\s\773881888125\scratchpad\web-check\nuget\2dog.browser-wasm.release.net10\4.8.0.250\godot-web\libgodot\pre_js\callMain_stub.js
+// end include: C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Runtime.Mono.browser-wasm\10.0.16\runtimes\browser-wasm\native\src\es6\dotnet.es6.pre.js
+// include: C:\Users\saahi\.nuget\packages\2dog.browser-wasm.release.net10\4.8.0.250\godot-web\libgodot\pre_js\callMain_stub.js
 // 2dog: library builds have no C main, but Emscripten requires this exported runtime symbol.
 const callMain = function (_args) { // eslint-disable-line no-unused-vars
 	throw new Error('"callMain" is not implemented.');
 };
-// end include: C:\Users\saahi\AppData\Local\Temp\claude\s\773881888125\scratchpad\web-check\nuget\2dog.browser-wasm.release.net10\4.8.0.250\godot-web\libgodot\pre_js\callMain_stub.js
+// end include: C:\Users\saahi\.nuget\packages\2dog.browser-wasm.release.net10\4.8.0.250\godot-web\libgodot\pre_js\callMain_stub.js
 
 
 // Sometimes an existing Module object exists with properties
@@ -622,19 +622,19 @@ function createWasm() {
 // === Body ===
 
 var ASM_CONSTS = {
-  7343760: ($0, $1) => { if (globalThis.webgpuDump) { globalThis.webgpuLastSpirv = Array.from(HEAPU8.subarray($0, $0 + $1)); } },  
- 7343866: () => { return typeof navigator !== "undefined" && /firefox/i.test(navigator.userAgent || "") ? 1 : 0; },  
- 7343965: () => { var d = Module['preinitializedWebGPUDevice']; if (d && !d._uncapturedPatched) { d.addEventListener( 'uncapturederror', function(e) { console.error('[Godot-WebGPU] uncaptured error: ' + e.error.constructor.name + ' | ' + e.error.message); }); d._uncapturedPatched = true; } if (d && d.lost && !d._lostPatched) { d.lost.then(function(info) { console.error('[Godot-WebGPU] DEVICE LOST: reason=' + info.reason + ' | ' + info.message); }); d._lostPatched = true; } },  
- 7344429: () => { return Module['preinitializedWebGPUDevice'].features.has('float32-filterable') ? 1 : 0; },  
- 7344521: () => { return Module['preinitializedWebGPUDevice'].features.has('float32-blendable') ? 1 : 0; },  
- 7344612: () => { var d = Module['preinitializedWebGPUDevice']; return (d && d.features && d.features.has('texture-formats-tier1')) ? 1 : 0; },  
- 7344739: () => { return Module['preinitializedWebGPUDevice'].features.has('texture-formats-tier2') ? 1 : 0; },  
- 7344834: () => { return navigator.gpu.wgslLanguageFeatures.has('readonly_and_readwrite_storage_textures') ? 1 : 0; },  
- 7344936: ($0) => { var d = Module["preinitializedWebGPUDevice"]; if (!d) { return 0; } return WebGPU.importJsDevice(d, $0); },  
- 7345045: () => { var info = Module["preinitializedWebGPUDevice"]["godotAdapterInfo"] || {}; var parts = []; for (var v of [info.vendor, info.description, info.architecture, info.device]) { if (v && parts.indexOf(v) === -1) parts.push(v); } if (info.isFallbackAdapter) parts.push("fallback"); return stringToNewUTF8(parts.join(" ") || "WebGPU Device"); },  
- 7345384: () => { var vendor = (Module['preinitializedWebGPUDevice']['godotAdapterInfo'] || {}).vendor || ""; vendor = vendor.toLowerCase(); if (vendor.includes('nvidia')) return 0x10de; if (vendor.includes('amd') || vendor.startsWith('ati')) return 0x1002; if (vendor.includes('intel')) return 0x8086; if (vendor.includes('apple')) return 0x106b; if (vendor.includes('qualcomm')) return 0x5143; if (vendor.includes('arm')) return 0x13b5; return 0; },  
- 7345819: () => { return navigator.gpu.getPreferredCanvasFormat() === 'rgba8unorm'; },  
- 7345889: ($0) => { dispatchEvent(new CustomEvent('2dog:frame', { detail : $0 })); }
+  7343584: ($0, $1) => { if (globalThis.webgpuDump) { globalThis.webgpuLastSpirv = Array.from(HEAPU8.subarray($0, $0 + $1)); } },  
+ 7343690: () => { return typeof navigator !== "undefined" && /firefox/i.test(navigator.userAgent || "") ? 1 : 0; },  
+ 7343789: () => { var d = Module['preinitializedWebGPUDevice']; if (d && !d._uncapturedPatched) { d.addEventListener( 'uncapturederror', function(e) { console.error('[Godot-WebGPU] uncaptured error: ' + e.error.constructor.name + ' | ' + e.error.message); }); d._uncapturedPatched = true; } if (d && d.lost && !d._lostPatched) { d.lost.then(function(info) { console.error('[Godot-WebGPU] DEVICE LOST: reason=' + info.reason + ' | ' + info.message); }); d._lostPatched = true; } },  
+ 7344253: () => { return Module['preinitializedWebGPUDevice'].features.has('float32-filterable') ? 1 : 0; },  
+ 7344345: () => { return Module['preinitializedWebGPUDevice'].features.has('float32-blendable') ? 1 : 0; },  
+ 7344436: () => { var d = Module['preinitializedWebGPUDevice']; return (d && d.features && d.features.has('texture-formats-tier1')) ? 1 : 0; },  
+ 7344563: () => { return Module['preinitializedWebGPUDevice'].features.has('texture-formats-tier2') ? 1 : 0; },  
+ 7344658: () => { return navigator.gpu.wgslLanguageFeatures.has('readonly_and_readwrite_storage_textures') ? 1 : 0; },  
+ 7344760: ($0) => { var d = Module["preinitializedWebGPUDevice"]; if (!d) { return 0; } return WebGPU.importJsDevice(d, $0); },  
+ 7344869: () => { var info = Module["preinitializedWebGPUDevice"]["godotAdapterInfo"] || {}; var parts = []; for (var v of [info.vendor, info.description, info.architecture, info.device]) { if (v && parts.indexOf(v) === -1) parts.push(v); } if (info.isFallbackAdapter) parts.push("fallback"); return stringToNewUTF8(parts.join(" ") || "WebGPU Device"); },  
+ 7345208: () => { var vendor = (Module['preinitializedWebGPUDevice']['godotAdapterInfo'] || {}).vendor || ""; vendor = vendor.toLowerCase(); if (vendor.includes('nvidia')) return 0x10de; if (vendor.includes('amd') || vendor.startsWith('ati')) return 0x1002; if (vendor.includes('intel')) return 0x8086; if (vendor.includes('apple')) return 0x106b; if (vendor.includes('qualcomm')) return 0x5143; if (vendor.includes('arm')) return 0x13b5; return 0; },  
+ 7345643: () => { return navigator.gpu.getPreferredCanvasFormat() === 'rgba8unorm'; },  
+ 7345713: ($0) => { dispatchEvent(new CustomEvent('2dog:frame', { detail : $0 })); }
 };
 
 // end include: preamble.js
@@ -17725,7 +17725,7 @@ run();
 
 // end include: postamble.js
 
-// include: C:\Users\saahi\AppData\Local\Temp\claude\s\773881888125\scratchpad\web-check\nuget\2dog.browser-wasm.release.net10\4.8.0.250\godot-web\libgodot\post_js\patch_em_gl.js
+// include: C:\Users\saahi\.nuget\packages\2dog.browser-wasm.release.net10\4.8.0.250\godot-web\libgodot\post_js\patch_em_gl.js
 /**************************************************************************/
 /*  patch_em_gl.js                                                        */
 /**************************************************************************/
@@ -17775,7 +17775,7 @@ addOnPostRun(function () {
 		return source;
 	};
 });
-// end include: C:\Users\saahi\AppData\Local\Temp\claude\s\773881888125\scratchpad\web-check\nuget\2dog.browser-wasm.release.net10\4.8.0.250\godot-web\libgodot\post_js\patch_em_gl.js
+// end include: C:\Users\saahi\.nuget\packages\2dog.browser-wasm.release.net10\4.8.0.250\godot-web\libgodot\post_js\patch_em_gl.js
 
 
 

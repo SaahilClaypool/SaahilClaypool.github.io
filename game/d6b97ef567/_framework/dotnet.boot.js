@@ -1,7 +1,7 @@
 export const config = /*json-start*/{
   "mainAssemblyName": "TheMessenger.web.dll",
   "resources": {
-    "hash": "sha256-WtxY8MSXg6HeY/wrKPyNtWwHEvsEecMQJ2Ef/2ASahw=",
+    "hash": "sha256-IuS16G0iEApU9bXaK8GgYVxNCvs+Xv+v09gvDLU55ac=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.js"
@@ -15,7 +15,7 @@ export const config = /*json-start*/{
     "wasmNative": [
       {
         "name": "dotnet.native.wasm",
-        "hash": "sha256-8JuX4Yjug71i8D0hQcxoxqS7UXf4YjzXfcF0WXxXLWI="
+        "hash": "sha256-iPkrbSPop/5An6AlH6sxYJG3CU+tdvHUVR0HV9Ak4Uk="
       }
     ],
     "icu": [
@@ -156,12 +156,12 @@ export const config = /*json-start*/{
       {
         "virtualPath": "TheMessenger.wasm",
         "name": "TheMessenger.wasm",
-        "hash": "sha256-7s8dULltuuuvC5e8fB7lm/wQCL4XINfVwBgSH9rczqk="
+        "hash": "sha256-OrFCeYDx+fU/cM022IKf1db38q2mQUznhbe6h2EhH+o="
       },
       {
         "virtualPath": "TheMessenger.web.wasm",
         "name": "TheMessenger.web.wasm",
-        "hash": "sha256-KPnP6NQCMqOJdEmm/ZuILq7HSYdgIcw05ERv5Rz+R7M="
+        "hash": "sha256-C0eRDs/T6OmShUdJOJE2eEegGy9YFaEopo5mQ1Mblss="
       },
       {
         "virtualPath": "twodog.wasm",
