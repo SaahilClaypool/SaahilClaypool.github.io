@@ -6,16 +6,17 @@
 <title>The Messenger</title>
 <link rel="icon" href="data:,">
 <!-- publish.mjs fills in the build folder, so a page never mixes files from two versions. -->
-<base href="d6b97ef567/">
+<base href="4e5fb880cd/">
 <style>
   html, body, #canvas { margin: 0; padding: 0; border: 0; }
   body { background: #0a080f; color: #e8dcc0; overflow: hidden; touch-action: none; font-family: Georgia, serif; }
   #canvas { display: block; outline: none; }
   #menu { position: absolute; inset: 0; background: #0a080fb0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; text-align: center; cursor: pointer; }
-  #menu[hidden] { display: none; }
+  #menu[hidden], button[hidden] { display: none; }
   #menu h1 { font-weight: normal; letter-spacing: .12em; margin: 0; }
-  #menu button { font: inherit; font-size: 1.1rem; color: inherit; background: none; border: 1px solid #ffcc59; padding: .6rem 1.6rem; min-width: 14rem; cursor: pointer; }
-  #menu button:hover, #menu button:focus-visible { background: #ffcc5933; }
+  #menu button, #corner { font: inherit; font-size: 1.1rem; color: inherit; background: none; border: 1px solid #ffcc59; padding: .6rem 1.6rem; min-width: 14rem; cursor: pointer; }
+  #corner { position: absolute; right: 1.2rem; bottom: 1.2rem; }
+  #menu button:hover, #menu button:focus-visible, #corner:hover, #corner:focus-visible { background: #ffcc5933; }
   #status { position: absolute; inset: 0; background: #0a080f; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; text-align: center; }
   #status h1 { font-weight: normal; letter-spacing: .12em; margin: 0; }
   #status progress { width: min(60%, 320px); accent-color: #ffcc59; }
@@ -24,10 +25,12 @@
 </head>
 <body>
 <canvas id="canvas"></canvas>
+<button id="corner" hidden>Full screen</button>
 <div id="menu" hidden>
   <h1 id="title">The Messenger</h1>
   <button id="play">Click to play</button>
   <button id="fullscreen">Play in full screen</button>
+  <button id="leave">Back to menu</button>
   <div id="note" role="status">Esc pauses and frees the mouse</div>
 </div>
 <div id="status">
@@ -46,12 +49,14 @@ function fail(text) {
   message.textContent = text;
 }
 
-// The game runs only while the page holds the mouse (see Hud.cs). The menu shows whenever it does not.
+// The game opens on its own menu, where the mouse is free. Picking a mode there locks it (MainMenu.cs).
+// A level runs only while the page holds the mouse (see Hud.cs). The pause menu shows whenever it does not.
 const canvas = document.getElementById('canvas');
 const menu = document.getElementById('menu');
 const note = document.getElementById('note');
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-let locking = false;
+let locking = false, inLevel = false;
+const corner = document.getElementById('corner');
 
 async function lockMouse() {
   if (locking) return;
@@ -71,14 +76,27 @@ async function lockMouse() {
 
 document.addEventListener('pointerlockchange', () => {
   const locked = document.pointerLockElement === canvas;
-  menu.hidden = locked;
-  if (locked) return;
+  menu.hidden = locked || !inLevel;
+  if (locked || !inLevel) return;
   document.getElementById('title').textContent = 'Paused';
   document.getElementById('play').textContent = 'Click to continue';
   document.getElementById('fullscreen').hidden = !!document.fullscreenElement || !document.fullscreenEnabled;
   note.textContent = 'Esc pauses and frees the mouse';
 });
+addEventListener('messenger:level', async () => {
+  inLevel = true;
+  corner.hidden = true;
+  await wait(500); // the lock may still be on its way
+  menu.hidden = document.pointerLockElement === canvas;
+});
+corner.addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(console.warn);
+  canvas.focus();
+});
 menu.addEventListener('click', (e) => {
+  // Everything is in the browser's cache by now, so starting over is quick.
+  if (e.target.id === 'leave') return location.reload();
   lockMouse(); // first, as going full screen uses up the click
   if (e.target.id === 'fullscreen') document.documentElement.requestFullscreen().catch(console.warn);
 });
@@ -142,7 +160,8 @@ async function start() {
     if (e.detail < 5) return;
     removeEventListener('2dog:frame', shown);
     status.remove();
-    menu.hidden = document.pointerLockElement === canvas;
+    corner.hidden = inLevel || !document.fullscreenEnabled;
+    canvas.focus();
     console.log('first frame after ' + Math.round(performance.now()) + ' ms');
     forgetOldChunks().catch(() => {});
   });
