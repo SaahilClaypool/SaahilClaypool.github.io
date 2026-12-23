@@ -1,7 +1,7 @@
 export const config = /*json-start*/{
   "mainAssemblyName": "TheMessenger.web.dll",
   "resources": {
-    "hash": "sha256-IuS16G0iEApU9bXaK8GgYVxNCvs+Xv+v09gvDLU55ac=",
+    "hash": "sha256-vaHhdeQjIBQPkR7tvVJQ5gODn6tgUUOginLOoPWszHo=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.js"
@@ -15,7 +15,7 @@ export const config = /*json-start*/{
     "wasmNative": [
       {
         "name": "dotnet.native.wasm",
-        "hash": "sha256-iPkrbSPop/5An6AlH6sxYJG3CU+tdvHUVR0HV9Ak4Uk="
+        "hash": "sha256-bDi90cVDwatFWEeactkDTecCcsXMuuir+MglQOy7ydA="
       }
     ],
     "icu": [
@@ -39,7 +39,7 @@ export const config = /*json-start*/{
       {
         "virtualPath": "System.Private.CoreLib.wasm",
         "name": "System.Private.CoreLib.wasm",
-        "hash": "sha256-7gGdeBaGNKZnuzypIEr2ltEpsI3Dmmrheb8ctccl6IM="
+        "hash": "sha256-MeNF3v5L1Fl3QCF+aGr/V6rW6NsNq+BbVy/Jwv6uM+w="
       },
       {
         "virtualPath": "System.Runtime.InteropServices.JavaScript.wasm",
@@ -71,7 +71,7 @@ export const config = /*json-start*/{
       {
         "virtualPath": "System.Collections.wasm",
         "name": "System.Collections.wasm",
-        "hash": "sha256-Ry3FzCz0LNjNxiT2ZD6/DouwE8NkrSv6pU2XgyDNxPg="
+        "hash": "sha256-45T/96dzgIwg46+kfUHKyfC+fIxxsvI6hq8f6T6Keqk="
       },
       {
         "virtualPath": "System.Collections.Immutable.wasm",
@@ -101,7 +101,7 @@ export const config = /*json-start*/{
       {
         "virtualPath": "System.Linq.wasm",
         "name": "System.Linq.wasm",
-        "hash": "sha256-puTKX2cuUB5Mm3ZoLexwvLOc2hi5y+B2LNEzIBircW0="
+        "hash": "sha256-U18OD4GwFoNvR+8EN1wG35mnBnnXOzROGeZ+q5gjpsk="
       },
       {
         "virtualPath": "System.Memory.wasm",
@@ -116,7 +116,7 @@ export const config = /*json-start*/{
       {
         "virtualPath": "System.Runtime.wasm",
         "name": "System.Runtime.wasm",
-        "hash": "sha256-OU1Y8AYzz7Byz+wI8C3LH/XtXuGGZEtjz5fBAwqZEhY="
+        "hash": "sha256-RHdqRMqpFRaukvDosago1bcNHFENA5YZ7MKer51wXRI="
       },
       {
         "virtualPath": "System.Runtime.InteropServices.wasm",
@@ -156,12 +156,12 @@ export const config = /*json-start*/{
       {
         "virtualPath": "TheMessenger.wasm",
         "name": "TheMessenger.wasm",
-        "hash": "sha256-OrFCeYDx+fU/cM022IKf1db38q2mQUznhbe6h2EhH+o="
+        "hash": "sha256-6cbFITl6sfnbGueeeGBLdTfp2MSwqzCACXSgTevk3Lo="
       },
       {
         "virtualPath": "TheMessenger.web.wasm",
         "name": "TheMessenger.web.wasm",
-        "hash": "sha256-C0eRDs/T6OmShUdJOJE2eEegGy9YFaEopo5mQ1Mblss="
+        "hash": "sha256-fNJi0H+P/7oYMFFEE6P2v1rX8k6O5kKtfjkASTiKEHg="
       },
       {
         "virtualPath": "twodog.wasm",
